@@ -147,16 +147,3 @@ StayOrbit/
     └── users/                  # login and signup templates
 ```
 
----
-
-## Screenshots
-
-- *Homepage Discovery & Category Filters* — Add screenshot after capturing your live deployment view.
-- *Property Details & Mapbox Location View* — Add screenshot after capturing a listing detail page.
-- *Create / Edit Listing Form* — Add screenshot after capturing host listing management.
-
----
-
-## Live Deployment Link
-
-- **Live URL:** *Pending deployment (add your Render / Railway / Vercel / Fly.io deployment URL here once hosted).*
