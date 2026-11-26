@@ -1,11 +1,11 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="row mt-3">
-  <div class="col-8 offset-2">
-    <br />
-    <br />
-
-    <h3>Create a New Listing</h3>
+<div class="so-form-shell">
+  <div class="so-panel-card">
+    <div class="so-panel-header">
+      <h1>List a Property on StayOrbit</h1>
+      <p>Share your space with travelers looking for memorable stays.</p>
+    </div>
 
     <form
       method="POST"
@@ -14,88 +14,69 @@
       class="needs-validation"
       enctype="multipart/form-data"
     >
-      <!-- =========================
-           TITLE
-      ========================== -->
-
       <div class="mb-3">
-        <label for="title" class="form-label"> Title </label>
-
+        <label for="title" class="form-label">Property Title</label>
         <input
           name="listing[title]"
           id="title"
-          placeholder="Add a catchy title"
+          placeholder="e.g. Sunlit Heritage Villa with Courtyard"
           type="text"
           class="form-control"
           required
         />
-
         <div class="valid-feedback">Title looks good!</div>
+        <div class="invalid-feedback">Please enter a property title.</div>
       </div>
 
-      <!-- =========================
-           DESCRIPTION
-      ========================== -->
-
       <div class="mb-3">
-        <label for="description" class="form-label"> Description </label>
-
+        <label for="description" class="form-label">Description</label>
         <textarea
           name="listing[description]"
           id="description"
+          rows="4"
+          placeholder="Describe the space, atmosphere, surroundings, and what guests will love..."
           class="form-control"
           required
         ></textarea>
-
-        <div class="invalid-feedback">Please enter a short description</div>
+        <div class="invalid-feedback">Please enter a property description.</div>
       </div>
 
-      <!-- =========================
-           IMAGE
-      ========================== -->
-
       <div class="mb-3">
-        <label for="image" class="form-label"> Upload New Image </label>
-
+        <label for="image" class="form-label">Property Image</label>
         <input
           name="listing[image]"
           id="image"
           type="file"
+          accept="image/*"
           class="form-control"
           required
         />
+        <div class="form-text">Accepted formats: JPG, JPEG, PNG.</div>
+        <div class="invalid-feedback">Please upload a property image.</div>
 
-        <div class="invalid-feedback">Please upload an image</div>
+        <div id="imagePreviewWrap" class="mt-3 d-none">
+          <div class="small text-muted mb-1">Selected image preview:</div>
+          <img id="imagePreviewImg" src="" alt="Preview" class="so-image-preview" />
+        </div>
       </div>
 
-      <!-- =========================
-           PRICE + COUNTRY
-      ========================== -->
-
-      <div class="row">
-        <!-- PRICE -->
-
-        <div class="mb-3 col-md-4">
-          <label for="price" class="form-label"> Price </label>
-
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label for="price" class="form-label">Price per Night (&#8377;)</label>
           <input
             name="listing[price]"
             id="price"
-            placeholder="1200"
+            placeholder="2500"
             type="number"
             min="0"
             class="form-control"
             required
           />
-
-          <div class="invalid-feedback">Price should be valid</div>
+          <div class="invalid-feedback">Please enter a valid nightly price.</div>
         </div>
 
-        <!-- COUNTRY -->
-
-        <div class="mb-3 col-md-8">
-          <label for="country" class="form-label"> Country </label>
-
+        <div class="col-md-8">
+          <label for="country" class="form-label">Country</label>
           <input
             name="listing[country]"
             id="country"
@@ -104,72 +85,53 @@
             class="form-control"
             required
           />
-
-          <div class="invalid-feedback">Country name should be valid</div>
+          <div class="invalid-feedback">Please enter a valid country name.</div>
         </div>
       </div>
 
-      <!-- =========================
-           LOCATION
-      ========================== -->
+      <div class="row g-3 mt-1">
+        <div class="col-md-6">
+          <label for="location" class="form-label">City / Location</label>
+          <input
+            name="listing[location]"
+            id="location"
+            placeholder="Jaipur, Rajasthan"
+            type="text"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Please enter a valid location for map placement.</div>
+        </div>
 
-      <div class="mb-3">
-        <label for="location" class="form-label"> Location </label>
-
-        <input
-          name="listing[location]"
-          id="location"
-          placeholder="Jaipur, Rajasthan"
-          type="text"
-          class="form-control"
-          required
-        />
-
-        <div class="invalid-feedback">Location should be valid</div>
+        <div class="col-md-6">
+          <label for="category" class="form-label">Category</label>
+          <select
+            name="listing[category]"
+            id="category"
+            class="form-select"
+            required
+          >
+            <option value="" selected disabled>Select a category</option>
+            <option value="trending">Trending</option>
+            <option value="rooms">Rooms</option>
+            <option value="iconic-cities">Iconic Cities</option>
+            <option value="mountains">Mountains</option>
+            <option value="castles">Castles</option>
+            <option value="amazing-pools">Amazing Pools</option>
+            <option value="camping">Camping</option>
+            <option value="farms">Farms</option>
+            <option value="arctic">Arctic</option>
+          </select>
+          <div class="invalid-feedback">Please select a category.</div>
+        </div>
       </div>
 
-      <!-- =========================
-           CATEGORY
-      ========================== -->
-
-      <div class="mb-3">
-        <label for="category" class="form-label"> Category </label>
-
-        <select
-          name="listing[category]"
-          id="category"
-          class="form-select"
-          required
-        >
-          <option value="" selected disabled>Select a category</option>
-
-          <option value="trending">🔥 Trending</option>
-
-          <option value="rooms">🛏️ Rooms</option>
-
-          <option value="iconic-cities">🏙️ Iconic Cities</option>
-
-          <option value="mountains">🏔️ Mountains</option>
-
-          <option value="castles">🏰 Castles</option>
-
-          <option value="amazing-pools">🏊 Amazing Pools</option>
-
-          <option value="camping">⛺ Camping</option>
-
-          <option value="farms">🐄 Farms</option>
-
-          <option value="arctic">❄️ Arctic</option>
-        </select>
-
-        <div class="invalid-feedback">Please select a category</div>
+      <div class="d-flex align-items-center justify-content-end gap-2 mt-4">
+        <a href="/listings" class="btn btn-so-outline">Cancel</a>
+        <button class="btn btn-so-primary px-4" type="submit">
+          Publish Listing
+        </button>
       </div>
-
-      <!-- =========================
-           ADD BUTTON
-      ========================== -->
-
-      <button class="btn btn-dark add-btn mt-3">Add</button>
     </form>
   </div>
 </div>

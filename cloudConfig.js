@@ -10,7 +10,7 @@ cloudinary.config({
 const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
   params: {
-    folder: "wanderlust_DEV",
+    folder: "stayorbit/listings",
     allowed_formats: ["jpeg", "png", "jpg"],
   },
 });

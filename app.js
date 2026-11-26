@@ -83,6 +83,7 @@ app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
   res.locals.currUser = req.user;
+  res.locals.currentPath = req.path;
   next();
 });
 
@@ -106,6 +107,18 @@ app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
 
+app.get("/about", (req, res) => {
+  res.render("pages/about.ejs", { pageTitle: "About StayOrbit" });
+});
+
+app.get("/privacy", (req, res) => {
+  res.render("pages/privacy.ejs", { pageTitle: "Privacy Policy" });
+});
+
+app.get("/terms", (req, res) => {
+  res.render("pages/terms.ejs", { pageTitle: "Terms of Service" });
+});
+
 // ==========================================
 // 3. ERROR HANDLING MIDDLEWARE
 // ==========================================
@@ -115,9 +128,13 @@ app.all(/.*/, (req, res, next) => {
 
 app.use((err, req, res, next) => {
   let { statusCode = 500, message = "Something went wrong!" } = err;
-  res.status(statusCode).render("listings/error.ejs", { err });
+  res.status(statusCode).render("listings/error.ejs", {
+    err: { statusCode, message },
+    pageTitle: `Error ${statusCode}`,
+  });
 });
 
-app.listen(8080, () => {
-  console.log("server is listening to port 8080");
+const port = process.env.PORT || 8080;
+app.listen(port, () => {
+  console.log(`server is listening to port ${port}`);
 });

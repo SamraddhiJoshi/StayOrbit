@@ -1,8 +1,17 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="row mt-3">
-  <h1 class="col-6 offset-3">Login to Wanderlust</h1>
-  <div class="col-8 offset-2">
+<div class="so-auth-shell">
+  <div class="so-panel-card">
+    <div class="so-panel-header text-center">
+      <div class="mb-2">
+        <span class="so-brand-mark mx-auto">
+          <i class="fa-solid fa-earth-americas"></i>
+        </span>
+      </div>
+      <h1>Log in to StayOrbit</h1>
+      <p>Access your listings, manage properties, and post reviews.</p>
+    </div>
+
     <form action="/login" method="POST" class="needs-validation" novalidate>
       <div class="mb-3">
         <label for="username" class="form-label">Username</label>
@@ -11,22 +20,33 @@
           id="username"
           type="text"
           class="form-control"
+          placeholder="Enter your username"
           required
         />
+        <div class="invalid-feedback">Please enter your username.</div>
       </div>
 
-      <div class="mb-3">
+      <div class="mb-4">
         <label for="password" class="form-label">Password</label>
         <input
           name="password"
           id="password"
           type="password"
           class="form-control"
+          placeholder="Enter your password"
           required
         />
+        <div class="invalid-feedback">Please enter your password.</div>
       </div>
 
-      <button class="btn btn-success">Login</button>
+      <button class="btn btn-so-primary w-100 py-2" type="submit">
+        Log in
+      </button>
     </form>
+
+    <div class="text-center mt-4 pt-3 border-top small text-muted">
+      New to StayOrbit?
+      <a href="/signup" class="fw-semibold text-decoration-none text-dark">Create an account</a>
+    </div>
   </div>
 </div>

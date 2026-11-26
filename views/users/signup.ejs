@@ -1,8 +1,17 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="row mt-3">
-  <h1 class="col-6 offset-3">Signup on Wanderlust</h1>
-  <div class="col-8 offset-2">
+<div class="so-auth-shell">
+  <div class="so-panel-card">
+    <div class="so-panel-header text-center">
+      <div class="mb-2">
+        <span class="so-brand-mark mx-auto">
+          <i class="fa-solid fa-earth-americas"></i>
+        </span>
+      </div>
+      <h1>Join StayOrbit</h1>
+      <p>Create your account to list properties and review curated stays.</p>
+    </div>
+
     <form action="/signup" method="POST" class="needs-validation" novalidate>
       <div class="mb-3">
         <label for="username" class="form-label">Username</label>
@@ -11,36 +20,47 @@
           id="username"
           type="text"
           class="form-control"
+          placeholder="Choose a username"
           required
         />
         <div class="valid-feedback">Looks good!</div>
+        <div class="invalid-feedback">Please choose a username.</div>
       </div>
 
       <div class="mb-3">
-        <label for="email" class="form-label">Email</label>
+        <label for="email" class="form-label">Email Address</label>
         <input
           name="email"
           id="email"
           type="email"
           class="form-control"
+          placeholder="you@example.com"
           required
         />
-        </div>
+        <div class="invalid-feedback">Please enter a valid email address.</div>
+      </div>
 
-        <div class="mb-3">
+      <div class="mb-4">
         <label for="password" class="form-label">Password</label>
         <input
           name="password"
           id="password"
           type="password"
           class="form-control"
+          placeholder="Create a password"
           required
         />
-        </div>
-        <button class="btn btn-success">SignUp</button>
-
-        
+        <div class="invalid-feedback">Please enter a password.</div>
       </div>
+
+      <button class="btn btn-so-primary w-100 py-2" type="submit">
+        Create Account
+      </button>
     </form>
+
+    <div class="text-center mt-4 pt-3 border-top small text-muted">
+      Already have a StayOrbit account?
+      <a href="/login" class="fw-semibold text-decoration-none text-dark">Log in</a>
+    </div>
   </div>
 </div>

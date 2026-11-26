@@ -1,0 +1,85 @@
+<%
+  const fallbackImg = "/images/placeholder-property.svg";
+  const imgUrl = listing.image && listing.image.url ? listing.image.url : fallbackImg;
+  const reviewsList = Array.isArray(listing.reviews) ? listing.reviews : [];
+  const reviewCount = reviewsList.length;
+  const avgRating = reviewCount > 0
+    ? (reviewsList.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / reviewCount).toFixed(1)
+    : null;
+  const categoryLabels = {
+    "trending": "Trending",
+    "rooms": "Rooms",
+    "iconic-cities": "Iconic Cities",
+    "mountains": "Mountains",
+    "castles": "Castles",
+    "amazing-pools": "Amazing Pools",
+    "camping": "Camping",
+    "farms": "Farms",
+    "arctic": "Arctic"
+  };
+  const categoryText = listing.category ? (categoryLabels[listing.category] || listing.category) : "Stay";
+  const locationParts = [listing.location, listing.country].filter(Boolean).join(", ");
+%>
+
+<a href="/listings/<%= listing._id %>" class="so-card-link">
+  <article class="so-card">
+    <div class="so-card-media">
+      <img
+        src="<%= imgUrl %>"
+        class="so-card-img"
+        alt="<%= listing.title %>"
+        loading="lazy"
+        onerror="this.onerror=null;this.src='<%= fallbackImg %>';"
+      />
+      <% if (listing.category) { %>
+        <span class="so-card-badge">
+          <%= categoryText %>
+        </span>
+      <% } %>
+      <% if (typeof isFeatured !== "undefined" && isFeatured) { %>
+        <span class="so-card-featured-tag">Featured</span>
+      <% } %>
+    </div>
+
+    <div class="so-card-body">
+      <div class="so-card-top">
+        <h3 class="so-card-title" title="<%= listing.title %>">
+          <%= listing.title %>
+        </h3>
+        <span class="so-card-rating" title="<%= avgRating ? `${avgRating} out of 5` : 'New listing' %>">
+          <i class="fa-solid fa-star"></i>
+          <% if (avgRating) { %>
+            <span><%= avgRating %></span>
+            <span class="so-card-rating-count">(<%= reviewCount %>)</span>
+          <% } else { %>
+            <span>New</span>
+          <% } %>
+        </span>
+      </div>
+
+      <% if (locationParts) { %>
+        <div class="so-card-location" title="<%= locationParts %>">
+          <i class="fa-solid fa-location-dot"></i>
+          <span><%= locationParts %></span>
+        </div>
+      <% } %>
+
+      <div class="so-card-footer">
+        <% if (typeof listing.price === "number" && !isNaN(listing.price)) { %>
+          <div>
+            <span
+              class="listing-price"
+              data-base-price="<%= listing.price %>"
+            >
+              &#8377;<%= listing.price.toLocaleString("en-IN") %>
+              <span class="listing-price-unit">/ night</span>
+            </span>
+            <span class="tax-info">incl. 18% taxes</span>
+          </div>
+        <% } else { %>
+          <span class="listing-price-unit">Price unavailable</span>
+        <% } %>
+      </div>
+    </div>
+  </article>
+</a>

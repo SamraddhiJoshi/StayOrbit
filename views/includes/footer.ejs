@@ -1,16 +1,53 @@
-<footer>
-  <div class="f-info"></div>
+<footer class="so-footer">
+  <div class="so-container">
+    <div class="so-footer-grid">
+      <div>
+        <a class="so-brand" href="/listings">
+          <span class="so-brand-mark">
+            <i class="fa-solid fa-earth-americas"></i>
+          </span>
+          <span class="so-brand-text">Stay<span>Orbit</span></span>
+        </a>
+        <p class="so-footer-desc">
+          StayOrbit is a modern property discovery platform connecting travelers
+          with curated homes, cabins, villas, and city stays around the world.
+        </p>
+      </div>
 
-  <!-- Move the icons INSIDE this div -->
-  <div class="f-info-socials">
-    <i class="fa-brands fa-square-facebook"></i>
-    <i class="fa-brands fa-square-instagram"></i>
-    <i class="fa-brands fa-square-linkedin"></i>
-  </div>
+      <div>
+        <div class="so-footer-heading">Discover</div>
+        <ul class="so-footer-list">
+          <li><a href="/listings">All Properties</a></li>
+          <li><a href="/listings?category=trending">Trending Stays</a></li>
+          <li><a href="/listings?category=mountains">Mountain Retreats</a></li>
+          <li><a href="/listings?category=iconic-cities">Iconic Cities</a></li>
+          <li><a href="/listings/new">List Your Property</a></li>
+        </ul>
+      </div>
 
-  <div class="f-info-brand">&copy; 2026 Wanderlust Private Limited</div>
-  <div class="f-info-links">
-    <a href="/privacy">Privacy</a>
-    <a href="/terms">Terms</a>
+      <div>
+        <div class="so-footer-heading">StayOrbit</div>
+        <ul class="so-footer-list">
+          <li><a href="/about">About StayOrbit</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <% if (!currUser) { %>
+            <li><a href="/signup">Create Account</a></li>
+            <li><a href="/login">Sign In</a></li>
+          <% } else { %>
+            <li><a href="/logout">Sign Out</a></li>
+          <% } %>
+        </ul>
+      </div>
+    </div>
+
+    <div class="so-footer-bottom">
+      <div>&copy; <%= new Date().getFullYear() %> StayOrbit. All rights reserved.</div>
+      <div class="so-footer-socials">
+        <a href="/about" aria-label="StayOrbit Community"><i class="fa-brands fa-instagram"></i></a>
+        <a href="/about" aria-label="StayOrbit LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="/about" aria-label="StayOrbit Facebook"><i class="fa-brands fa-facebook"></i></a>
+      </div>
+    </div>
   </div>
 </footer>

@@ -1,223 +1,89 @@
-<style>
-    .btn-search {
-        background-color: #fe424d;
-        color: #fff;
-        border-radius: 25px;
-        padding: 0 1rem;
-        white-space: nowrap;
-    }
+<nav class="navbar navbar-expand-lg sticky-top so-navbar">
+  <div class="so-container">
+    <div class="so-navbar-inner">
+      <!-- BRAND LOGO -->
+      <a class="so-brand" href="/listings" aria-label="StayOrbit Home">
+        <span class="so-brand-mark">
+          <i class="fa-solid fa-earth-americas"></i>
+        </span>
+        <span class="so-brand-text">Stay<span>Orbit</span></span>
+      </a>
 
-    .btn-search:hover {
-        background-color: #fe424d;
-        color: #fff;
-    }
+      <!-- MOBILE MENU TOGGLE -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#stayorbitNavbar"
+        aria-controls="stayorbitNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-    .btn-search i {
-        display: inline;
-        margin-right: 0.5rem;
-    }
+      <!-- COLLAPSIBLE CONTENT -->
+      <div class="collapse navbar-collapse" id="stayorbitNavbar">
+        <div class="d-lg-flex align-items-lg-center justify-content-lg-between w-100 gap-3 mt-2 mt-lg-0">
+          <!-- LEFT LINKS -->
+          <div class="so-nav-links">
+            <a
+              class="so-nav-link <%= typeof currentPath !== 'undefined' && (currentPath === '/listings' || currentPath === '/') ? 'active' : '' %>"
+              href="/listings"
+            >
+              Explore Stays
+            </a>
+            <a
+              class="so-nav-link <%= typeof currentPath !== 'undefined' && currentPath === '/about' ? 'active' : '' %>"
+              href="/about"
+            >
+              About
+            </a>
+          </div>
 
-    .search-inp {
-        border-radius: 25px;
-        padding: 0.5rem 1rem;
-        font-size: 1rem;
-    }
+          <!-- CENTER SEARCH -->
+          <form
+            class="so-nav-search"
+            role="search"
+            action="/listings"
+            method="GET"
+          >
+            <i class="fa-solid fa-magnifying-glass so-nav-search-icon"></i>
+            <input
+              class="so-nav-search-input"
+              type="search"
+              name="q"
+              placeholder="Search city, country, or stay..."
+              value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+              aria-label="Search destinations"
+            />
+            <button class="so-nav-search-btn" type="submit">
+              Search
+            </button>
+          </form>
 
-    /* MOBILE NAVBAR */
-    @media (max-width: 767px) {
+          <!-- RIGHT USER ACTIONS -->
+          <div class="so-nav-links">
+            <a class="so-nav-link so-nav-host-link" href="/listings/new">
+              <i class="fa-solid fa-plus me-1"></i>
+              List Property
+            </a>
 
-        .navbar {
-            padding: 0.6rem 0.75rem;
-        }
-
-        .navbar .container-fluid {
-            padding-left: 0;
-            padding-right: 0;
-        }
-
-        .navbar-collapse {
-            padding-top: 1rem;
-        }
-
-        /* Search */
-        .navbar-collapse .navbar-nav.ms-auto:first-of-type {
-            width: 100%;
-            margin-bottom: 0.75rem;
-        }
-
-        .navbar-collapse form {
-            width: 100%;
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .search-inp {
-            width: 100%;
-            min-width: 0;
-            padding: 0.5rem 1rem;
-        }
-
-        .btn-search {
-            padding: 0 0.9rem;
-        }
-
-        .btn-search i {
-            margin-right: 0.25rem;
-        }
-
-        /* User links */
-        .navbar-collapse > .navbar-nav:last-child {
-            margin-left: 0 !important;
-        }
-
-        .navbar-collapse .nav-link {
-            padding: 0.65rem 0;
-        }
-    }
-
-    /* Very small screens */
-    @media (max-width: 400px) {
-
-        .search-inp {
-            font-size: 0.9rem;
-        }
-
-        .btn-search {
-            font-size: 0.9rem;
-            padding: 0 0.7rem;
-        }
-
-        .btn-search i {
-            display: none;
-        }
-    }
-</style>
-
-
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
-
-    <div class="container-fluid">
-
-        <!-- LOGO -->
-
-        <a class="navbar-brand" href="/listings">
-            <i class="fa-regular fa-compass"></i>
-        </a>
-
-
-        <!-- MOBILE MENU BUTTON -->
-
-        <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNavAltMarkup"
-            aria-controls="navbarNavAltMarkup"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-        >
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-
-        <div
-            class="collapse navbar-collapse"
-            id="navbarNavAltMarkup"
-        >
-
-            <!-- EXPLORE -->
-
-            <div class="navbar-nav">
-
-                <a
-                    class="nav-link"
-                    href="/listings"
-                >
-                    Explore
-                </a>
-
-            </div>
-
-
-            <!-- SEARCH -->
-
-            <div class="navbar-nav ms-auto">
-
-                <form
-                    class="d-flex"
-                    role="search"
-                    action="/listings"
-                    method="GET"
-                >
-
-                    <input
-                        class="form-control me-2 search-inp"
-                        type="search"
-                        name="q"
-                        placeholder="Search destinations"
-                        value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
-                        aria-label="Search destinations"
-                    />
-
-                    <button
-                        class="btn btn-search"
-                        type="submit"
-                    >
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        Search
-                    </button>
-
-                </form>
-
-            </div>
-
-
-            <!-- USER LINKS -->
-
-            <div class="navbar-nav ms-auto">
-
-                <a
-                    class="nav-link"
-                    href="/listings/new"
-                >
-                    Airbnb your home
-                </a>
-
-
-                <% if (!currUser) { %>
-
-                    <a
-                        class="nav-link"
-                        href="/signup"
-                    >
-                        <b>Sign up</b>
-                    </a>
-
-                    <a
-                        class="nav-link"
-                        href="/login"
-                    >
-                        <b>Log in</b>
-                    </a>
-
-                <% } %>
-
-
-                <% if (currUser) { %>
-
-                    <a
-                        class="nav-link"
-                        href="/logout"
-                    >
-                        <b>Log out</b>
-                    </a>
-
-                <% } %>
-
-            </div>
-
+            <% if (!currUser) { %>
+              <a class="so-nav-link" href="/login">Log in</a>
+              <a class="btn btn-so-primary btn-sm px-3" href="/signup">Sign up</a>
+            <% } else { %>
+              <span class="so-user-pill" title="Signed in as <%= currUser.username %>">
+                <span class="so-user-avatar">
+                  <%= currUser.username.charAt(0) %>
+                </span>
+                <span><%= currUser.username %></span>
+              </span>
+              <a class="so-nav-link" href="/logout">Log out</a>
+            <% } %>
+          </div>
         </div>
-
+      </div>
     </div>
-
+  </div>
 </nav>

@@ -1,620 +1,337 @@
 <% layout("/layouts/boilerplate") %>
 
-<style>
-  /* =========================
-     LISTINGS PAGE
-  ========================= */
-
-  .listings-page {
-    width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-
-
-  /* =========================
-     FILTER BAR
-  ========================= */
-
-  #filters {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    width: 100%;
-    padding: 0.8rem 0 1rem;
-    margin-bottom: 0.5rem;
-  }
-
-
-  /* =========================
-     FILTER ITEM
-  ========================= */
-
-  .filter {
-    min-width: 55px;
-    text-align: center;
-    text-decoration: none !important;
-    color: #555 !important;
-    opacity: 0.75;
-    cursor: pointer;
-    transition: 0.2s ease;
-    flex-shrink: 0;
-  }
-
-  .filter:hover {
-    opacity: 1;
-    color: #222 !important;
-  }
-
-  .filter.active {
-    opacity: 1;
-    color: #222 !important;
-  }
-
-  .filter i {
-    font-size: 1.15rem;
-    margin-bottom: 0.25rem;
-  }
-
-  .filter p {
-    font-size: 0.75rem;
-    margin: 0;
-    white-space: nowrap;
-  }
-
-
-  /* =========================
-     TAX TOGGLE
-  ========================= */
-
-  .tax-toggle {
-    margin-left: auto;
-    border: 1px solid #dddddd;
-    border-radius: 12px;
-    padding: 0.65rem 1rem;
-    display: flex;
-    align-items: center;
-    white-space: nowrap;
-    background-color: white;
-    flex-shrink: 0;
-  }
-
-  .tax-toggle .form-check {
-    margin: 0;
-    min-height: auto;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .tax-toggle .form-check-input {
-    margin: 0;
-    cursor: pointer;
-  }
-
-  .tax-toggle .form-check-label {
-    font-size: 0.85rem;
-    color: #333;
-    cursor: pointer;
-  }
-
-
-  /* =========================
-     SEARCH RESULT
-  ========================= */
-
-  .search-result {
-    margin: 0.5rem 0 1.5rem;
-  }
-
-  .search-result h4 {
-    margin-bottom: 0.25rem;
-    font-weight: 600;
-  }
-
-  .search-result p {
-    margin: 0;
-    color: #666;
-  }
-
-
-  /* =========================
-     LISTING GRID
-  ========================= */
-
-  .listings-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    column-gap: 1.5rem;
-    row-gap: 2rem;
-  }
-
-
-  /* =========================
-     LISTING CARD
-  ========================= */
-
-  .listing-link {
-    text-decoration: none !important;
-    color: inherit !important;
-    display: block;
-  }
-
-  .listing-card {
-    border: none !important;
-    background: transparent !important;
-    margin: 0 !important;
-    width: 100%;
-  }
-
-
-  /* =========================
-     LISTING IMAGE
-  ========================= */
-
-  .listing-card .card-img-top {
-    width: 100% !important;
-    height: 20rem !important;
-    object-fit: cover !important;
-    border-radius: 0.9rem !important;
-    display: block;
-  }
-
-
-  /* =========================
-     IMAGE HOVER
-  ========================= */
-
-  .listing-card .card-img-overlay {
-    border-radius: 0.9rem;
-    opacity: 0;
-    transition: 0.2s ease;
-  }
-
-  .listing-card:hover .card-img-overlay {
-    opacity: 0.12;
-    background-color: white;
-  }
-
-
-  /* =========================
-     CARD BODY
-  ========================= */
-
-  .listing-card .card-body {
-    padding: 0.45rem 0.05rem 0 !important;
-  }
-
-  .listing-card .card-text {
-    margin: 0;
-    line-height: 1.45;
-    color: #222;
-    font-size: 0.95rem;
-  }
-
-  .listing-card .card-text b {
-    font-weight: 600;
-  }
-
-
-  /* =========================
-     PRICE
-  ========================= */
-
-  .listing-price {
-    display: inline-block;
-    margin-top: 0.1rem;
-    color: #333;
-  }
-
-
-  /* =========================
-     TAX INFORMATION
-  ========================= */
-
-  .tax-info {
-    display: none;
-    font-size: 0.8rem;
-    color: #666;
-  }
-
-
-  /* =========================
-     NO LISTINGS
-  ========================= */
-
-  .no-listings {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 4rem 1rem;
-  }
-
-  .no-listings h4 {
-    margin-bottom: 0.75rem;
-  }
-
-  .no-listings p {
-    color: #666;
-    margin-bottom: 1.25rem;
-  }
-
-
-  /* =========================
-     TABLET
-  ========================= */
-
-  @media (max-width: 1100px) {
-
-    #filters {
-      gap: 1.2rem;
-    }
-
-    .listings-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-  }
-
-
-  /* =========================
-     MOBILE
-  ========================= */
-
-  @media (max-width: 768px) {
-
-    .listings-page {
-      width: 100%;
-    }
-
-    #filters {
-      gap: 1rem;
-      overflow-x: auto;
-      flex-wrap: nowrap;
-      padding-bottom: 0.8rem;
-    }
-
-    #filters::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter {
-      min-width: 55px;
-    }
-
-    .tax-toggle {
-      margin-left: 0;
-    }
-
-    .listings-grid {
-      grid-template-columns: 1fr;
-      row-gap: 1.5rem;
-    }
-
-    .listing-card .card-img-top {
-      height: 19rem !important;
-    }
-
-  }
-</style>
-
-
-<div class="listings-page">
-
-  <!-- =========================
-       FILTERS
-  ========================= -->
-
-  <div id="filters">
-
-
-    <!-- TRENDING -->
-
-    <a
-      href="/listings?category=trending"
-      class="filter <%= category === 'trending' ? 'active' : '' %>"
-    >
-      <div>
-        <i class="fa-solid fa-fire"></i>
-      </div>
-
-      <p>Trending</p>
-    </a>
-
-
-    <!-- ROOMS -->
-
-    <a
-      href="/listings?category=rooms"
-      class="filter <%= category === 'rooms' ? 'active' : '' %>"
-    >
-      <div>
-        <i class="fa-solid fa-bed"></i>
-      </div>
-
-      <p>Rooms</p>
-    </a>
-
-
-    <!-- ICONIC CITIES -->
-
-    <a
-      href="/listings?category=iconic-cities"
-      class="filter <%= category === 'iconic-cities' ? 'active' : '' %>"
-    >
-      <div>
-        <i class="fa-solid fa-mountain-city"></i>
-      </div>
-
-      <p>Iconic Cities</p>
-    </a>
-
-
-    <!-- MOUNTAINS -->
-
-    <a
-      href="/listings?category=mountains"
-      class="filter <%= category === 'mountains' ? 'active' : '' %>"
-    >
-      <div>
-        <i class="fa-solid fa-mountain"></i>
-      </div>
-
-      <p>Mountains</p>
-    </a>
-
-
-    <!-- CASTLES -->
-
-    <a
-      href="/listings?category=castles"
-      class="filter <%= category === 'castles' ? 'active' : '' %>"
-    >
-      <div>
-        <i class="fa-brands fa-fort-awesome"></i>
-      </div>
-
-      <p>Castles</p>
-    </a>
-
-
-    <!-- AMAZING POOLS -->
-
-    <a
-      href="/listings?category=amazing-pools"
-      class="filter <%= category === 'amazing-pools' ? 'active' : '' %>"
-    >
-      <div>
-        <i class="fa-solid fa-person-swimming"></i>
-      </div>
-
-      <p>Amazing Pools</p>
-    </a>
-
-
-    <!-- CAMPING -->
-
-    <a
-      href="/listings?category=camping"
-      class="filter <%= category === 'camping' ? 'active' : '' %>"
-    >
-      <div>
-        <i class="fa-solid fa-campground"></i>
-      </div>
-
-      <p>Camping</p>
-    </a>
-
-
-    <!-- FARMS -->
-
-    <a
-      href="/listings?category=farms"
-      class="filter <%= category === 'farms' ? 'active' : '' %>"
-    >
-      <div>
-        <i class="fa-solid fa-cow"></i>
-      </div>
-
-      <p>Farms</p>
-    </a>
-
-
-    <!-- ARCTIC -->
-
-    <a
-      href="/listings?category=arctic"
-      class="filter <%= category === 'arctic' ? 'active' : '' %>"
-    >
-      <div>
-        <i class="fa-solid fa-snowflake"></i>
-      </div>
-
-      <p>Arctic</p>
-    </a>
-
-
-    <!-- TAX TOGGLE -->
-
-    <div class="tax-toggle">
-
-      <div class="form-check form-switch">
-
+<%
+  const categories = [
+    { id: "trending", label: "Trending", icon: "fa-solid fa-fire" },
+    { id: "rooms", label: "Rooms", icon: "fa-solid fa-bed" },
+    { id: "iconic-cities", label: "Iconic Cities", icon: "fa-solid fa-mountain-city" },
+    { id: "mountains", label: "Mountains", icon: "fa-solid fa-mountain" },
+    { id: "castles", label: "Castles", icon: "fa-brands fa-fort-awesome" },
+    { id: "amazing-pools", label: "Amazing Pools", icon: "fa-solid fa-person-swimming" },
+    { id: "camping", label: "Camping", icon: "fa-solid fa-campground" },
+    { id: "farms", label: "Farms", icon: "fa-solid fa-cow" },
+    { id: "arctic", label: "Arctic", icon: "fa-solid fa-snowflake" }
+  ];
+
+  const isFiltered = Boolean(searchQuery || category);
+  const activeCategoryObj = categories.find((c) => c.id === category);
+  const heroPreviews = (allListings || []).slice(0, 3);
+%>
+
+<!-- =========================
+     HERO SECTION (DEFAULT DISCOVERY VIEW)
+========================= -->
+<% if (!isFiltered) { %>
+  <section class="so-hero" aria-label="Welcome to StayOrbit">
+    <div>
+      <span class="so-hero-eyebrow">
+        <i class="fa-solid fa-compass"></i>
+        Curated Property Discovery
+      </span>
+
+      <h1 class="so-hero-title">
+        Discover extraordinary stays in every corner of the world.
+      </h1>
+
+      <p class="so-hero-subtitle">
+        StayOrbit helps travelers explore distinctive homes, mountain retreats,
+        beachfront cottages, and iconic city lofts—complete with interactive
+        maps and authentic community reviews.
+      </p>
+
+      <form class="so-hero-search" action="/listings" method="GET" role="search">
+        <i class="fa-solid fa-location-dot text-muted"></i>
         <input
-          class="form-check-input"
-          type="checkbox"
-          role="switch"
-          id="flexSwitchCheckDefault"
+          type="search"
+          name="q"
+          placeholder="Where do you want to explore? (e.g. Jaipur, Malibu, Italy)"
+          aria-label="Search stays by city, country, or title"
         />
+        <button type="submit" class="btn btn-so-primary">
+          Discover Stays
+        </button>
+      </form>
 
-        <label
-          class="form-check-label"
-          for="flexSwitchCheckDefault"
-        >
-          Display total after taxes
-        </label>
-
+      <div class="so-hero-metrics">
+        <span class="so-hero-metric">
+          <i class="fa-solid fa-house-chimney"></i>
+          <span><strong><%= allListings.length %></strong> active stays</span>
+        </span>
+        <span class="so-hero-metric">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>Interactive Mapbox locations</span>
+        </span>
+        <span class="so-hero-metric">
+          <i class="fa-solid fa-star"></i>
+          <span>Verified community reviews</span>
+        </span>
       </div>
-
     </div>
 
+    <div>
+      <% if (heroPreviews.length > 0) { %>
+        <div class="so-hero-visual">
+          <% heroPreviews.forEach((item, idx) => { %>
+            <a
+              href="/listings/<%= item._id %>"
+              class="so-hero-photo-card <%= idx === 0 && heroPreviews.length >= 2 ? 'so-hero-photo-card--tall' : '' %>"
+            >
+              <img
+                src="<%= item.image && item.image.url ? item.image.url : '/images/placeholder-property.svg' %>"
+                alt="<%= item.title %>"
+                onerror="this.onerror=null;this.src='/images/placeholder-property.svg';"
+              />
+              <span class="so-hero-photo-label">
+                <%= item.title %> · <%= item.location %>
+              </span>
+            </a>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="so-hero-placeholder">
+          <i class="fa-solid fa-earth-americas fa-2x mb-2 text-muted"></i>
+          <h3 class="h6 fw-bold mb-1">Start Exploring StayOrbit</h3>
+          <p class="small mb-3">Be the first to share a remarkable stay with the community.</p>
+          <a href="/listings/new" class="btn btn-so-primary btn-sm">List Your Property</a>
+        </div>
+      <% } %>
+    </div>
+  </section>
+<% } %>
+
+<!-- =========================
+     CATEGORY FILTER BAR + TAX TOGGLE
+========================= -->
+<div class="so-filters-wrapper" id="explore">
+  <div class="so-filters-scroll" role="navigation" aria-label="Property categories">
+    <a
+      href="<%= searchQuery ? `/listings?q=${encodeURIComponent(searchQuery)}` : '/listings' %>"
+      class="so-filter-chip <%= !category ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-border-all"></i>
+      <span>All Stays</span>
+    </a>
+
+    <% for (const cat of categories) {
+         const isActive = category === cat.id;
+         let targetHref = isActive
+           ? (searchQuery ? `/listings?q=${encodeURIComponent(searchQuery)}` : "/listings")
+           : (searchQuery ? `/listings?category=${cat.id}&q=${encodeURIComponent(searchQuery)}` : `/listings?category=${cat.id}`);
+    %>
+      <a
+        href="<%= targetHref %>"
+        class="so-filter-chip <%= isActive ? 'active' : '' %>"
+      >
+        <i class="<%= cat.icon %>"></i>
+        <span><%= cat.label %></span>
+      </a>
+    <% } %>
   </div>
 
+  <div class="so-tax-toggle">
+    <div class="form-check form-switch">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        role="switch"
+        id="flexSwitchCheckDefault"
+      />
+      <label class="form-check-label" for="flexSwitchCheckDefault">
+        Display total after taxes
+      </label>
+    </div>
+  </div>
+</div>
 
-  <!-- =========================
-       SEARCH RESULT
-  ========================= -->
-
-  <% if (searchQuery) { %>
-
-    <div class="search-result">
-
-      <% if (allListings.length > 0) { %>
-
-        <h4>
+<!-- =========================
+     ACTIVE SEARCH / FILTER BANNER
+========================= -->
+<% if (isFiltered) { %>
+  <div class="so-active-filter-bar">
+    <div>
+      <h1 class="so-section-title">
+        <% if (searchQuery && activeCategoryObj) { %>
+          "<%= searchQuery %>" in <%= activeCategoryObj.label %>
+        <% } else if (searchQuery) { %>
           Search results for "<%= searchQuery %>"
-        </h4>
-
-        <p>
-          <%= allListings.length %>
-          listing<%= allListings.length === 1 ? "" : "s" %> found
-        </p>
-
-      <% } %>
-
+        <% } else if (activeCategoryObj) { %>
+          <%= activeCategoryObj.label %> Stays
+        <% } else { %>
+          Filtered Stays
+        <% } %>
+      </h1>
+      <p class="so-section-subtitle">
+        <%= allListings.length %> propert<%= allListings.length === 1 ? "y" : "ies" %> found
+      </p>
     </div>
 
+    <a href="/listings" class="btn btn-so-outline btn-sm">
+      <i class="fa-solid fa-rotate-left me-1"></i>
+      Clear Filters
+    </a>
+  </div>
+<% } %>
+
+<!-- =========================
+     POPULAR DESTINATIONS
+========================= -->
+<% if (!isFiltered && typeof popularDestinations !== "undefined" && popularDestinations.length > 0) { %>
+  <section class="so-section" aria-label="Popular destinations">
+    <div class="so-section-header">
+      <div>
+        <h2 class="so-section-title">Popular Destinations</h2>
+        <p class="so-section-subtitle">Explore regions with active stays listed on StayOrbit</p>
+      </div>
+    </div>
+
+    <div class="so-destinations-grid">
+      <% for (const dest of popularDestinations) { %>
+        <a
+          href="/listings?q=<%= encodeURIComponent(dest.name) %>"
+          class="so-destination-card"
+        >
+          <% if (dest.image) { %>
+            <img
+              src="<%= dest.image %>"
+              alt="<%= dest.name %>"
+              class="so-destination-thumb"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='/images/placeholder-property.svg';"
+            />
+          <% } else { %>
+            <div class="so-destination-thumb d-flex align-items-center justify-content-center text-muted">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+          <% } %>
+          <div class="min-w-0">
+            <h3 class="so-destination-name text-truncate"><%= dest.name %></h3>
+            <p class="so-destination-count">
+              <%= dest.count %> <%= dest.count === 1 ? "stay" : "stays" %>
+            </p>
+          </div>
+        </a>
+      <% } %>
+    </div>
+  </section>
+<% } %>
+
+<!-- =========================
+     FEATURED STAYS
+========================= -->
+<% if (!isFiltered && typeof featuredListings !== "undefined" && featuredListings.length >= 3) { %>
+  <section class="so-section" aria-label="Featured property listings">
+    <div class="so-section-header">
+      <div>
+        <h2 class="so-section-title">Featured Stays</h2>
+        <p class="so-section-subtitle">Standout properties highlighted by guest ratings and reviews</p>
+      </div>
+    </div>
+
+    <div class="so-listings-grid">
+      <% for (const listing of featuredListings) { %>
+        <%- include("../includes/listing-card.ejs", { listing, isFeatured: true }) %>
+      <% } %>
+    </div>
+  </section>
+<% } %>
+
+<!-- =========================
+     ALL PROPERTY LISTINGS
+========================= -->
+<section class="so-section" aria-label="All property listings">
+  <% if (!isFiltered) { %>
+    <div class="so-section-header">
+      <div>
+        <h2 class="so-section-title">Explore All Stays</h2>
+        <p class="so-section-subtitle">Browse every property available across StayOrbit</p>
+      </div>
+      <a href="/listings/new" class="btn btn-so-outline btn-sm">
+        <i class="fa-solid fa-plus me-1"></i>
+        Add Listing
+      </a>
+    </div>
   <% } %>
 
-
-  <!-- =========================
-       LISTINGS
-  ========================= -->
-
-  <div class="listings-grid">
-
-
-    <!-- NO LISTINGS -->
-
+  <div class="so-listings-grid">
     <% if (allListings.length === 0) { %>
-
-      <div class="no-listings">
-
-        <h4>
-          No listings found!
-        </h4>
-
-
+      <div class="so-empty-state">
+        <div class="so-empty-icon">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <h3 class="h5 fw-bold mb-2">No properties match your criteria</h3>
         <% if (searchQuery) { %>
-
-          <p>
-            We couldn't find any listings matching
-            "<b><%= searchQuery %></b>".
+          <p class="text-muted mb-3">
+            We couldn't find any stays matching "<strong><%= searchQuery %></strong>".
           </p>
-
-          <a
-            href="/listings"
-            class="btn btn-dark"
-          >
-            View All Listings
-          </a>
-
-
+          <a href="/listings" class="btn btn-so-dark">View All Stays</a>
         <% } else if (category) { %>
-
-          <p>
-            No listings are available in the
-            <b><%= category %></b>
-            category.
+          <p class="text-muted mb-3">
+            No properties are currently listed under <strong><%= activeCategoryObj ? activeCategoryObj.label : category %></strong>.
           </p>
-
-          <a
-            href="/listings"
-            class="btn btn-dark"
-          >
-            View All Listings
-          </a>
-
-
+          <a href="/listings" class="btn btn-so-dark">View All Stays</a>
         <% } else { %>
-
-          <p>
-            There are currently no listings available.
+          <p class="text-muted mb-3">
+            There are currently no property listings in the catalog.
           </p>
-
+          <a href="/listings/new" class="btn btn-so-primary">Create the First Listing</a>
         <% } %>
+      </div>
+    <% } else { %>
+      <% for (const listing of allListings) { %>
+        <%- include("../includes/listing-card.ejs", { listing, isFeatured: false }) %>
+      <% } %>
+    <% } %>
+  </div>
+</section>
 
+<!-- =========================
+     ABOUT STAYORBIT BAND
+========================= -->
+<% if (!isFiltered) { %>
+  <section class="so-about-band" aria-label="About StayOrbit">
+    <div class="so-section-header mb-0">
+      <div>
+        <h2 class="so-section-title">Why discover with StayOrbit?</h2>
+        <p class="so-section-subtitle">
+          Built to make finding memorable accommodations transparent, visual, and effortless.
+        </p>
+      </div>
+      <a href="/about" class="btn btn-so-outline btn-sm">Learn More</a>
+    </div>
+
+    <div class="so-pillars-grid">
+      <div class="so-pillar-card">
+        <span class="so-pillar-icon">
+          <i class="fa-solid fa-sliders"></i>
+        </span>
+        <h3>Category-First Discovery</h3>
+        <p>
+          Filter effortlessly across curated travel styles—from alpine cabins and
+          iconic city apartments to beachfront escapes.
+        </p>
       </div>
 
-    <% } %>
+      <div class="so-pillar-card">
+        <span class="so-pillar-icon">
+          <i class="fa-solid fa-map-pin"></i>
+        </span>
+        <h3>Precise Map Context</h3>
+        <p>
+          Every StayOrbit property is geocoded and displayed on an interactive
+          Mapbox map so you understand the surrounding neighborhood.
+        </p>
+      </div>
 
-
-    <!-- LISTINGS -->
-
-    <% for (let listing of allListings) { %>
-
-      <a
-        href="/listings/<%= listing._id %>"
-        class="listing-link"
-      >
-
-        <div class="card listing-card">
-
-
-          <!-- IMAGE -->
-
-          <img
-            src="<%= listing.image.url %>"
-            class="card-img-top"
-            alt="<%= listing.title %>"
-          />
-
-
-          <!-- IMAGE OVERLAY -->
-
-          <div class="card-img-overlay"></div>
-
-
-          <!-- CARD BODY -->
-
-          <div class="card-body">
-
-            <p class="card-text">
-
-              <b>
-                <%= listing.title %>
-              </b>
-
-              <br />
-
-
-              <!-- PRICE -->
-
-              <span
-                class="listing-price"
-                data-base-price="<%= listing.price %>"
-              >
-                &#8377;
-                <%= listing.price.toLocaleString("en-IN") %>
-                / night
-              </span>
-
-
-              <!-- TAX INFO -->
-
-              <span class="tax-info">
-                &nbsp;including taxes
-              </span>
-
-            </p>
-
-          </div>
-
-        </div>
-
-      </a>
-
-    <% } %>
-
-  </div>
-
-</div>
+      <div class="so-pillar-card">
+        <span class="so-pillar-icon">
+          <i class="fa-solid fa-comments"></i>
+        </span>
+        <h3>Authentic Guest Reviews</h3>
+        <p>
+          Read candid ratings and reviews from real StayOrbit members, and share
+          your own feedback on places you have explored.
+        </p>
+      </div>
+    </div>
+  </section>
+<% } %>
